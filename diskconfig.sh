@@ -12,3 +12,5 @@ fdisk -l | head -17 >>$FILENAME.report
 echo -e "\n\n Mounted filesystems: \n" >> $FILENAME.report
 df -hT | grep -v tmp >>$FILENAME.report
 
+echo -e "\n\n RAID config: \n" >> $FILENAME.report
+mdadm --detail /dev/md0 >>$FILENAME.report
